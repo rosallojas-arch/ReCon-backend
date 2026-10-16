@@ -23,3 +23,7 @@ staticfiles/
 # OS
 .DS_Store
 Thumbs.db
+# Local database backups
+db.sqlite3.backup
+*.bak
+.env.*
