@@ -1,0 +1,12 @@
+[Unit]
+Description=RECon guest forwarding rules
+After=nftables.service
+Before=NetworkManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -ec '/usr/sbin/nft list table inet recon_guest >/dev/null 2>&1 || /usr/sbin/nft -f /opt/recon-gateway/recon-gate.nft'
+
+[Install]
+WantedBy=NetworkManager.service

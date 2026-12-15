@@ -1,0 +1,15 @@
+[Unit]
+Description=RECon guest portal
+After=NetworkManager.service network-online.target
+Wants=network-online.target
+
+[Service]
+User=recon
+WorkingDirectory=/home/recon/recon-portal
+EnvironmentFile=/etc/recon-device.env
+ExecStart=/home/recon/recon-portal/.venv/bin/gunicorn --bind 10.42.0.1:8081 --workers 2 app:app
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

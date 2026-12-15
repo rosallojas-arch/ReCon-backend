@@ -1,0 +1,14 @@
+[Unit]
+Description=RECon captive Wi-Fi onboarding redirect
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+User=recon
+ExecStart=/usr/bin/python3 /opt/recon-gateway/recon_captive.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

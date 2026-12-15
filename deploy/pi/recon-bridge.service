@@ -1,0 +1,12 @@
+[Unit]
+Description=RECon Arduino deposit bridge
+After=network-online.target recon-django.service
+
+[Service]
+User=recon
+WorkingDirectory=/home/recon/recon-guest-bridge
+EnvironmentFile=/etc/recon-device.env
+ExecStart=/home/recon/recon-guest-bridge/.venv/bin/python recon_pi_auto.py --port ${RECON_SERIAL_PORT} --bin ${RECON_BIN_ID} --submit --unattended
+
+[Install]
+WantedBy=multi-user.target
