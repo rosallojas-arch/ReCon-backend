@@ -66,6 +66,7 @@ INSTALLED_APPS = [
 
     # REST API
     "rest_framework",
+    "rest_framework.authtoken",
     "corsheaders",
 ]
 
@@ -156,8 +157,6 @@ AUTH_PASSWORD_VALIDATORS = [
         ),
     },
     {
-    },
-    {
         "NAME": (
             "django.contrib.auth.password_validation."
             "NumericPasswordValidator"
@@ -200,8 +199,12 @@ EMAIL_BACKEND = (
 # ============================================================
 
 REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.SessionAuthentication",
+        "rest_framework.authentication.TokenAuthentication",
+    ],
     "DEFAULT_PERMISSION_CLASSES": [
-        "rest_framework.permissions.AllowAny",
+        "rest_framework.permissions.IsAdminUser",
     ],
 }
 
