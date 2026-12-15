@@ -40,3 +40,23 @@ class Deposit(models.Model):
 
     def __str__(self):
         return self.deposit_code
+
+
+class GuestReservation(models.Model):
+    bin = models.ForeignKey(Bin, on_delete=models.CASCADE)
+    guest_digest = models.CharField(max_length=64, db_index=True)
+    started_at = models.DateTimeField()
+    expires_at = models.DateTimeField()
+    active = models.BooleanField(default=True)
+    deposit = models.OneToOneField(
+        Deposit, null=True, blank=True, on_delete=models.PROTECT
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["bin"],
+                condition=models.Q(active=True),
+                name="one_active_guest_per_bin",
+            ),
+        ]

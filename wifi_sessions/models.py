@@ -5,6 +5,7 @@ from deposits.models import Deposit
 
 
 class WiFiSession(models.Model):
+    gateway_ip = models.GenericIPAddressField(protocol="IPv4", null=True, blank=True)
 
     class SessionStatus(models.TextChoices):
         ACTIVE = 'ACTIVE', 'Active'

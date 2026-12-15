@@ -3,11 +3,14 @@ from .models import SystemSetting
 
 
 class SystemSettingSerializer(serializers.ModelSerializer):
+    minutes_per_gram = serializers.DecimalField(max_digits=10, decimal_places=2, read_only=True)
+
     class Meta:
         model = SystemSetting
         fields = [
             'id',
             'minimum_deposit_grams',
+            'minutes_per_gram',
             'tier_one_max_grams',
             'tier_one_multiplier',
             'tier_two_max_grams',

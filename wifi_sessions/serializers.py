@@ -11,6 +11,8 @@ class WiFiSessionSerializer(serializers.ModelSerializer):
         read_only=True
     )
 
+    bin_code = serializers.CharField(source="deposit.bin.bin_code", read_only=True)
+
     class Meta:
         model = WiFiSession
 
@@ -19,6 +21,7 @@ class WiFiSessionSerializer(serializers.ModelSerializer):
             'session_code',
             'deposit',
             'deposit_code',
+            'bin_code',
             'mac_address',
             'minutes_allocated',
             'time_remaining_sec',

@@ -1,5 +1,8 @@
+from decimal import Decimal
+
 from django.db import models
 
+REJECT_WEIGHT_GRAMS = Decimal("300.00")
 
 class SystemSetting(models.Model):
     minimum_deposit_grams = models.DecimalField(
@@ -56,3 +59,18 @@ class SystemSetting(models.Model):
 
     def __str__(self):
         return "RECon System Settings"
+
+    @property
+    def minutes_per_gram(self):
+        rate = self.tier_one_multiplier
+        highest_reward = int((REJECT_WEIGHT_GRAMS - Decimal("0.01")) * rate)
+        if (
+            rate > 0
+            and self.tier_one_max_grams < REJECT_WEIGHT_GRAMS
+            and self.tier_two_max_grams == REJECT_WEIGHT_GRAMS
+            and self.tier_two_multiplier == rate
+            and self.tier_two_base_minutes == self.tier_one_max_grams * rate
+            and self.maximum_minutes_per_transaction >= highest_reward
+        ):
+            return rate
+        return None
